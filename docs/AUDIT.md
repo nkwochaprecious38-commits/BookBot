@@ -25,7 +25,7 @@ Dashboard (Firm Insights), Onboarding, Clients, Smart Connect (CSV statements), 
 - **No live bank feeds.** Smart Connect stores account metadata; transactions come from CSV import or manual entry.
 - **Gemini is untested against the live API** (no key supplied). Without `GEMINI_API_KEY` the app says so and queues items for review. Requests are schema-validated and hallucinated ids are dropped.
 - **Stripe webhook untested against Stripe.** Signature verification and amount→plan mapping are unit-tested; the endpoint needs `STRIPE_WEBHOOK_SECRET` + `SUPABASE_SERVICE_ROLE_KEY`. A redirect alone never activates a plan; the admin page is the manual fallback.
-- **The migration was not applied to the supplied Supabase project** (no DB credentials/service key). Run `supabase/migrations/001_init.sql` in the SQL editor. The project is shared with another app, so every object is `bb_`-prefixed and the signup trigger only acts when `raw_user_meta_data.app = 'bookbot'`.
+- **The migration was not applied to the supplied Supabase project** (no DB credentials/service key). Run `001_init.sql` then `002_grants.sql` from `supabase/migrations/` in the SQL editor. The project is shared with another app, so every object is `bb_`-prefixed and the signup trigger only acts when `raw_user_meta_data.app = 'bookbot'`.
 - Supabase email confirmation / redirect URLs must be set in the dashboard (see README).
 
 ## Verification performed

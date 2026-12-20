@@ -20,7 +20,7 @@ See [`docs/AUDIT.md`](docs/AUDIT.md) for the reference audit and implementation 
 ```bash
 npm install
 cp .env.example .env.local     # fill in values (see below)
-# 1. Supabase: SQL Editor → paste & run supabase/migrations/001_init.sql
+# 1. Supabase: SQL Editor → paste & run supabase/migrations/001_init.sql, then 002_grants.sql
 npm run dev                    # http://localhost:3000
 npm test                       # engine / security unit tests
 npm run build && npm start     # production
@@ -43,7 +43,7 @@ npm run build && npm start     # production
 
 ## Supabase setup
 
-1. Run `supabase/migrations/001_init.sql` once. Every object is prefixed `bb_` so it can share a project with other apps; the sign-up trigger only acts on users created with `app = 'bookbot'` metadata.
+1. Run `supabase/migrations/001_init.sql` once, then `002_grants.sql` (required on projects that do not auto-grant new tables to the API roles). Every object is prefixed `bb_` so it can share a project with other apps; the sign-up trigger only acts on users created with `app = 'bookbot'` metadata.
 2. Auth → URL configuration: add your site URL and `https://YOUR-DOMAIN/auth/callback` as redirect URLs.
 3. Auth → Providers → Email: choose whether to require email confirmation (the app handles both).
 4. The migration creates the private `bb-documents` storage bucket and its policies.

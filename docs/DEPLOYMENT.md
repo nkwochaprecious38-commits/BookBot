@@ -26,7 +26,7 @@ Put Nginx/Caddy in front for TLS and proxy to `127.0.0.1:3000`. Standalone alter
 Import the repo, add the same environment variables, deploy. No other config is needed.
 
 ## Post-deploy checklist
-- [ ] `supabase/migrations/001_init.sql` applied
+- [ ] `supabase/migrations/001_init.sql` and `002_grants.sql` applied
 - [ ] Sign up → land on `/app`; log out → `/app` redirects to `/login`
 - [ ] Stripe webhook shows 2xx deliveries (use Stripe's "Send test webhook")
 - [ ] Complete a test-mode purchase → plan flips to active within seconds on `/app/billing`
